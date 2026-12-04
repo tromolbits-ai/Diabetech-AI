@@ -1,0 +1,399 @@
+{
+  "trained_at": "2026-12-04T22:52:33",
+  "random_state": 42,
+  "dataset_rows": 3000,
+  "train_size": 2400,
+  "test_size": 600,
+  "cv_folds": 10,
+  "split_strategy": "Stratified 80/20 Train-Test Split + Stratified 10-Fold Cross-Validation",
+  "selection_criteria": {
+    "f1_weight": 0.35,
+    "recall_weight": 0.3,
+    "precision_weight": 0.2,
+    "accuracy_weight": 0.15,
+    "rationale": "Dataset memiliki ketidakseimbangan kelas (68,13% Outcome 0 vs 31,87% Outcome 1), sehingga F1-Score dan Recall kelas positif diprioritaskan."
+  },
+  "best_model": {
+    "key": "svm",
+    "name": "Support Vector Machine",
+    "multicriteria_score": 82.43,
+    "test_metrics": {
+      "accuracy": 89.17,
+      "precision": 87.06,
+      "recall": 77.49,
+      "f1_score": 81.99,
+      "roc_auc": 94.57
+    },
+    "cv_metrics": {
+      "accuracy_mean": 88.63,
+      "accuracy_std": 1.97,
+      "precision_mean": 85.33,
+      "precision_std": 3.24,
+      "recall_mean": 77.71,
+      "recall_std": 4.15,
+      "f1_mean": 81.31,
+      "f1_std": 3.33,
+      "roc_auc_mean": 93.99
+    }
+  },
+  "leaders": {
+    "best_multicriteria": "Support Vector Machine",
+    "best_accuracy": {
+      "name": "Support Vector Machine",
+      "value": 89.17
+    },
+    "best_recall": {
+      "name": "Support Vector Machine",
+      "value": 77.49
+    },
+    "best_f1": {
+      "name": "Support Vector Machine",
+      "value": 81.99
+    }
+  },
+  "models": [
+    {
+      "key": "svm",
+      "name": "Support Vector Machine",
+      "short_name": "SVM (RBF)",
+      "algorithm_desc": "SVC dengan kernel Radial Basis Function (RBF) dan StandardScaler dalam Pipeline",
+      "test_metrics": {
+        "accuracy": 89.17,
+        "precision": 87.06,
+        "recall": 77.49,
+        "f1_score": 81.99,
+        "roc_auc": 94.57
+      },
+      "cv_metrics": {
+        "accuracy_mean": 88.63,
+        "accuracy_std": 1.97,
+        "precision_mean": 85.33,
+        "precision_std": 3.24,
+        "recall_mean": 77.71,
+        "recall_std": 4.15,
+        "f1_mean": 81.31,
+        "f1_std": 3.33,
+        "roc_auc_mean": 93.99
+      },
+      "multicriteria_score": 82.43,
+      "confusion_matrix": {
+        "tn": 387,
+        "fp": 22,
+        "fn": 43,
+        "tp": 148,
+        "matrix": [
+          [
+            387,
+            22
+          ],
+          [
+            43,
+            148
+          ]
+        ]
+      },
+      "classification_report": {
+        "Outcome 0": {
+          "precision": 0.9,
+          "recall": 0.9462102689486552,
+          "f1-score": 0.9225268176400476,
+          "support": 409.0
+        },
+        "Outcome 1": {
+          "precision": 0.8705882352941177,
+          "recall": 0.774869109947644,
+          "f1-score": 0.8199445983379502,
+          "support": 191.0
+        },
+        "accuracy": 0.8916666666666667,
+        "macro avg": {
+          "precision": 0.8852941176470588,
+          "recall": 0.8605396894481496,
+          "f1-score": 0.871235707988999,
+          "support": 600.0
+        },
+        "weighted avg": {
+          "precision": 0.8906372549019608,
+          "recall": 0.8916666666666667,
+          "f1-score": 0.8898714778288799,
+          "support": 600.0
+        }
+      },
+      "feature_importance": null
+    },
+    {
+      "key": "naive_bayes",
+      "name": "Gaussian Naive Bayes",
+      "short_name": "Naive Bayes",
+      "algorithm_desc": "GaussianNB dengan StandardScaler dalam Pipeline probabilistik",
+      "test_metrics": {
+        "accuracy": 86.33,
+        "precision": 83.03,
+        "recall": 71.73,
+        "f1_score": 76.97,
+        "roc_auc": 93.75
+      },
+      "cv_metrics": {
+        "accuracy_mean": 87.27,
+        "accuracy_std": 1.45,
+        "precision_mean": 83.08,
+        "precision_std": 3.31,
+        "recall_mean": 75.62,
+        "recall_std": 3.99,
+        "f1_mean": 79.07,
+        "f1_std": 2.46,
+        "roc_auc_mean": 93.36
+      },
+      "multicriteria_score": 79.04,
+      "confusion_matrix": {
+        "tn": 381,
+        "fp": 28,
+        "fn": 54,
+        "tp": 137,
+        "matrix": [
+          [
+            381,
+            28
+          ],
+          [
+            54,
+            137
+          ]
+        ]
+      },
+      "classification_report": {
+        "Outcome 0": {
+          "precision": 0.8758620689655172,
+          "recall": 0.9315403422982885,
+          "f1-score": 0.9028436018957346,
+          "support": 409.0
+        },
+        "Outcome 1": {
+          "precision": 0.8303030303030303,
+          "recall": 0.7172774869109948,
+          "f1-score": 0.7696629213483146,
+          "support": 191.0
+        },
+        "accuracy": 0.8633333333333333,
+        "macro avg": {
+          "precision": 0.8530825496342738,
+          "recall": 0.8244089146046416,
+          "f1-score": 0.8362532616220246,
+          "support": 600.0
+        },
+        "weighted avg": {
+          "precision": 0.8613591083246255,
+          "recall": 0.8633333333333333,
+          "f1-score": 0.8604477519214726,
+          "support": 600.0
+        }
+      },
+      "feature_importance": null
+    },
+    {
+      "key": "decision_tree",
+      "name": "Decision Tree",
+      "short_name": "Decision Tree",
+      "algorithm_desc": "DecisionTreeClassifier dengan pemisahan berbasis Gini Impurity",
+      "test_metrics": {
+        "accuracy": 82.83,
+        "precision": 73.4,
+        "recall": 72.25,
+        "f1_score": 72.82,
+        "roc_auc": 80.01
+      },
+      "cv_metrics": {
+        "accuracy_mean": 82.47,
+        "accuracy_std": 2.77,
+        "precision_mean": 72.87,
+        "precision_std": 4.91,
+        "recall_mean": 72.16,
+        "recall_std": 4.5,
+        "f1_mean": 72.42,
+        "f1_std": 3.94,
+        "roc_auc_mean": 79.72
+      },
+      "multicriteria_score": 74.11,
+      "confusion_matrix": {
+        "tn": 359,
+        "fp": 50,
+        "fn": 53,
+        "tp": 138,
+        "matrix": [
+          [
+            359,
+            50
+          ],
+          [
+            53,
+            138
+          ]
+        ]
+      },
+      "classification_report": {
+        "Outcome 0": {
+          "precision": 0.8713592233009708,
+          "recall": 0.8777506112469438,
+          "f1-score": 0.8745432399512789,
+          "support": 409.0
+        },
+        "Outcome 1": {
+          "precision": 0.7340425531914894,
+          "recall": 0.7225130890052356,
+          "f1-score": 0.7282321899736148,
+          "support": 191.0
+        },
+        "accuracy": 0.8283333333333334,
+        "macro avg": {
+          "precision": 0.8027008882462301,
+          "recall": 0.8001318501260897,
+          "f1-score": 0.8013877149624469,
+          "support": 600.0
+        },
+        "weighted avg": {
+          "precision": 0.8276467499827859,
+          "recall": 0.8283333333333334,
+          "f1-score": 0.8279675557083891,
+          "support": 600.0
+        }
+      },
+      "feature_importance": [
+        {
+          "feature": "Glucose",
+          "importance": 0.6276
+        },
+        {
+          "feature": "DiabetesPedigreeFunction",
+          "importance": 0.0792
+        },
+        {
+          "feature": "BMI",
+          "importance": 0.0633
+        },
+        {
+          "feature": "Insulin",
+          "importance": 0.0578
+        },
+        {
+          "feature": "BloodPressure",
+          "importance": 0.0529
+        },
+        {
+          "feature": "SkinThickness",
+          "importance": 0.0469
+        },
+        {
+          "feature": "Age",
+          "importance": 0.0403
+        },
+        {
+          "feature": "Pregnancies",
+          "importance": 0.032
+        }
+      ]
+    },
+    {
+      "key": "random_forest",
+      "name": "Random Forest",
+      "short_name": "Random Forest",
+      "algorithm_desc": "Ensemble RandomForestClassifier (200 trees) dengan bagging dalam Pipeline",
+      "test_metrics": {
+        "accuracy": 88.33,
+        "precision": 84.97,
+        "recall": 76.96,
+        "f1_score": 80.77,
+        "roc_auc": 94.53
+      },
+      "cv_metrics": {
+        "accuracy_mean": 88.83,
+        "accuracy_std": 1.54,
+        "precision_mean": 84.84,
+        "precision_std": 2.87,
+        "recall_mean": 79.18,
+        "recall_std": 3.38,
+        "f1_mean": 81.87,
+        "f1_std": 2.51,
+        "roc_auc_mean": 93.8
+      },
+      "multicriteria_score": 82.15,
+      "confusion_matrix": {
+        "tn": 383,
+        "fp": 26,
+        "fn": 44,
+        "tp": 147,
+        "matrix": [
+          [
+            383,
+            26
+          ],
+          [
+            44,
+            147
+          ]
+        ]
+      },
+      "classification_report": {
+        "Outcome 0": {
+          "precision": 0.8969555035128806,
+          "recall": 0.9364303178484108,
+          "f1-score": 0.916267942583732,
+          "support": 409.0
+        },
+        "Outcome 1": {
+          "precision": 0.8497109826589595,
+          "recall": 0.7696335078534031,
+          "f1-score": 0.8076923076923077,
+          "support": 191.0
+        },
+        "accuracy": 0.8833333333333333,
+        "macro avg": {
+          "precision": 0.87333324308592,
+          "recall": 0.853031912850907,
+          "f1-score": 0.8619801251380199,
+          "support": 600.0
+        },
+        "weighted avg": {
+          "precision": 0.8819159977077156,
+          "recall": 0.8833333333333333,
+          "f1-score": 0.881704698809962,
+          "support": 600.0
+        }
+      },
+      "feature_importance": [
+        {
+          "feature": "Glucose",
+          "importance": 0.5703
+        },
+        {
+          "feature": "DiabetesPedigreeFunction",
+          "importance": 0.0773
+        },
+        {
+          "feature": "BMI",
+          "importance": 0.0705
+        },
+        {
+          "feature": "Insulin",
+          "importance": 0.0652
+        },
+        {
+          "feature": "BloodPressure",
+          "importance": 0.063
+        },
+        {
+          "feature": "Age",
+          "importance": 0.0611
+        },
+        {
+          "feature": "SkinThickness",
+          "importance": 0.0556
+        },
+        {
+          "feature": "Pregnancies",
+          "importance": 0.0371
+        }
+      ]
+    }
+  ],
+  "interpretation": "Berdasarkan evaluasi multikriteria (gabungan hold-out test 80/20 dan Stratified 10-Fold CV dengan bobot 35% F1-Score, 30% Recall kelas positif, 20% Precision, dan 15% Accuracy), model terbaik adalah Support Vector Machine dengan skor komposit 82.43%. Pada uji hold-out (n=600), Support Vector Machine mencapai Accuracy 89.17%, Precision 87.06%, Recall 77.49%, dan F1-Score 81.99% (rata-rata 10-Fold CV: Accuracy 88.63%, Recall 77.71%, F1-Score 81.31%). Karena distribusi dataset tidak seimbang (Outcome 0 = 68,13% vs Outcome 1 = 31,87%), pemilihan model tidak hanya bertumpu pada Accuracy, melainkan juga memprioritaskan Recall dan F1-Score untuk meminimalkan False Negative (kasus berisiko yang terlewat)."
+}
