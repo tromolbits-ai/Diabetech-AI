@@ -1,0 +1,22 @@
+# Secrets & Environment
+.env
+backend/.env
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+backend/.venv/
+venv/
+backend/database/*.db
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
